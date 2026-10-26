@@ -26,16 +26,23 @@ export function ArticleJsonLd({
     datePublished: article.publishedAt,
     dateModified: article.updatedAt || article.publishedAt,
     inLanguage: 'tr-TR',
-    author: {
-      '@type': 'Person',
-      name: author ? author.name : 'Sağlık Turizmi Radarı Editoryal',
-      jobTitle: author?.title,
-      url: author ? `${baseUrl}/yazar/${author.slug}` : `${baseUrl}/hakkimizda`,
-      worksFor: {
-        '@type': 'Organization',
-        name: author?.organization || 'Sağlık Turizmi Radarı',
-      },
-    },
+    author:
+      !author || author.id === 'editorial'
+        ? {
+            '@type': 'Organization',
+            name: author ? author.name : 'Sağlık Turizmi Radarı Editörlüğü',
+            url: `${baseUrl}/yazar/${author?.slug || 'editoryal'}`,
+          }
+        : {
+            '@type': 'Person',
+            name: author.name,
+            jobTitle: author.title,
+            url: `${baseUrl}/yazar/${author.slug}`,
+            worksFor: {
+              '@type': 'Organization',
+              name: author.organization || 'Sağlık Turizmi Radarı',
+            },
+          },
     publisher: {
       '@type': 'NewsMediaOrganization',
       name: 'Sağlık Turizmi Radarı',

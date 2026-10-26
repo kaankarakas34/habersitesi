@@ -75,7 +75,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       type: 'article',
       publishedTime: article.publishedAt,
       modifiedTime: article.updatedAt || article.publishedAt,
-      authors: [author ? author.name : 'Sağlık Turizmi Radarı Editoryal'],
+      authors: [author ? author.name : 'Sağlık Turizmi Radarı Editörlüğü'],
       tags: article.tags,
     },
     twitter: {

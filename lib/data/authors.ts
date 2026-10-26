@@ -4,7 +4,7 @@ export const AUTHORS: Author[] = [
   {
     id: 'editorial',
     slug: 'editoryal',
-    name: 'Sağlık Turizmi Radarı Editoryal',
+    name: 'Sağlık Turizmi Radarı Editörlüğü',
     title: 'Yayın Kurulu & Araştırma Masası',
     organization: 'Sağlık Turizmi Radarı',
     avatar: 'https://images.unsplash.com/photo-1585829365295-ab7cd400c167?w=300&auto=format&fit=crop&q=80',
