@@ -88,17 +88,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const authorPages: MetadataRoute.Sitemap = authors.map((author) => {
     const authorArticles = articles.filter((a) => a.authorId === author.id);
-    const authorLastMod = authorArticles.length > 0
-      ? new Date(
-          Math.max(
-            ...authorArticles.map((a) => new Date(a.updatedAt || a.publishedAt).getTime())
-          )
-        )
-      : staticPagesLastModified;
+    const lastModifiedDates = authorArticles.map((a) => Date.parse(a.updatedAt || a.publishedAt));
+    if (author.profileUpdatedAt) {
+      lastModifiedDates.push(Date.parse(author.profileUpdatedAt));
+    }
 
     return {
       url: `${baseUrl}/yazar/${author.slug}`,
-      lastModified: authorLastMod,
+      lastModified: lastModifiedDates.length ? new Date(Math.max(...lastModifiedDates)) : staticPagesLastModified,
       changeFrequency: 'monthly',
       priority: 0.6,
     };

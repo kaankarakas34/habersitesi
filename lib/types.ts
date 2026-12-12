@@ -124,6 +124,8 @@ export interface Author {
   bio: string;
   expertise: string[];
   linkedinUrl?: string;
+  unlisted?: boolean;
+  profileUpdatedAt?: string;
   conflictOfInterest: string;
   role: 'editor' | 'writer' | 'guest' | 'contributor';
 }

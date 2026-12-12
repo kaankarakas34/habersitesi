@@ -11554,9 +11554,11 @@
         "CRM ve Lead Yönetimi",
         "Pazar Stratejileri"
       ],
-      "linkedinUrl": "https://linkedin.com/in/kaankarakas",
+      "linkedinUrl": "https://www.linkedin.com/in/kaan-karakas/",
       "conflictOfInterest": "Yazar, sağlık turizmi pazarlama ajansı Overseas Marketing kurucusudur. Yazılarında yer alan sektörel değerlendirmeler kişisel profesyonel analizleri olup, ticari bağlantısı şeffafça beyan edilmiştir.",
-      "role": "writer"
+      "role": "writer",
+      "unlisted": true,
+      "profileUpdatedAt": "2026-12-12"
     },
     {
       "id": "dr-selim-yilmaz",

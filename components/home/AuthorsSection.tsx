@@ -8,7 +8,7 @@ interface AuthorsSectionProps {
 }
 
 export default function AuthorsSection({ authors }: AuthorsSectionProps) {
-  const displayedAuthors = authors.slice(0, 4);
+  const displayedAuthors = authors.filter((author) => !author.unlisted).slice(0, 4);
 
   const getInitials = (name: string) => {
     const clean = name.replace(/^(Dr\.|Av\.|Prof\.|Doç\.)\s*/i, '').trim().split(/\s+/);

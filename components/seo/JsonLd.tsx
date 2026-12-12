@@ -37,7 +37,7 @@ export function ArticleJsonLd({
             '@type': 'Person',
             name: author.name,
             jobTitle: author.title,
-            url: `${baseUrl}/yazar/${author.slug}`,
+            ...(!author.unlisted && { url: `${baseUrl}/yazar/${author.slug}` }),
             worksFor: {
               '@type': 'Organization',
               name: author.organization || 'Sağlık Turizmi Radarı',

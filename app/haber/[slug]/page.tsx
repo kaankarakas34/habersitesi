@@ -34,9 +34,22 @@ export const dynamic = 'force-dynamic';
 
 import { SITE_URL } from '@/lib/constants';
 import { categoryHref } from '@/lib/editorial';
+import type { Author } from '@/lib/types';
 
 interface PageProps {
   params: Promise<{ slug: string }>;
+}
+
+function AuthorProfileLink({ author, children, className }: {
+  author: Author;
+  children: React.ReactNode;
+  className?: string;
+}) {
+  if (author.unlisted) {
+    return <span className={className}>{children}</span>;
+  }
+
+  return <Link href={`/yazar/${author.slug}`} className={className}>{children}</Link>;
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
@@ -211,22 +224,22 @@ export default async function ArticleDetailPage({ params }: PageProps) {
             <div className="py-3 border-y border-[#DDE3E8] flex flex-wrap items-center justify-between gap-4 mb-6 text-xs text-[#5B6B79]">
               <div className="flex items-center gap-3">
                 {author && (
-                  <Link
-                    href={`/yazar/${author.slug}`}
-                    className="flex items-center gap-2 group"
+                  <AuthorProfileLink
+                    author={author}
+                    className={author.unlisted ? 'flex items-center gap-2' : 'flex items-center gap-2 group'}
                   >
-                    <div className="w-8 h-8 rounded-full bg-[#102A43] text-[#00A6A6] flex items-center justify-center font-bold text-xs shrink-0 select-none">
+                    <span className="w-8 h-8 rounded-full bg-[#102A43] text-[#00A6A6] flex items-center justify-center font-bold text-xs shrink-0 select-none">
                       <span>{getInitials(author.name)}</span>
-                    </div>
-                    <div>
+                    </span>
+                    <span>
                       <span className="font-bold text-[#102A43] group-hover:text-[#00A6A6] block leading-tight">
                         {author.name}
                       </span>
                       <span className="text-[11px] text-[#5B6B79] block">
                         {author.title}
                       </span>
-                    </div>
-                  </Link>
+                    </span>
+                  </AuthorProfileLink>
                 )}
               </div>
 
@@ -357,9 +370,9 @@ export default async function ArticleDetailPage({ params }: PageProps) {
                   <div className="flex-1 min-w-0">
                     <div className="flex flex-wrap items-baseline justify-between gap-2 mb-1">
                       <h3 className="text-base font-bold text-[#102A43]">
-                        <Link href={`/yazar/${author.slug}`} className="hover:text-[#00A6A6]">
+                        <AuthorProfileLink author={author} className={author.unlisted ? undefined : 'hover:text-[#00A6A6]'}>
                           {author.name}
-                        </Link>
+                        </AuthorProfileLink>
                       </h3>
                       <span className="text-xs text-[#00A6A6] font-semibold">
                         {author.title}

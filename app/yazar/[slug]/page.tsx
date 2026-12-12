@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import { getAuthorBySlug, getArticlesByAuthor } from '@/lib/services/articleService';
 import { BreadcrumbJsonLd } from '@/components/seo/JsonLd';
+import KaanKaracasBiography from './_profiles/kaan-karakas';
 
 export const dynamic = 'force-dynamic';
 
@@ -19,6 +20,10 @@ import { SITE_URL } from '@/lib/constants';
 interface PageProps {
   params: Promise<{ slug: string }>;
 }
+
+const authorProfiles: Partial<Record<string, { title: string; Biography: React.ComponentType }>> = {
+  'kaan-karakas': { title: 'Kaan Karakaş Kimdir?', Biography: KaanKaracasBiography },
+};
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
@@ -29,15 +34,16 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   }
 
   const canonicalUrl = `${SITE_URL}/yazar/${slug}`;
+  const title = authorProfiles[slug]?.title ?? author.name;
 
   return {
-    title: `${author.name}`,
+    title,
     description: author.bio,
     alternates: {
       canonical: canonicalUrl,
     },
     openGraph: {
-      title: `${author.name} — Sağlık Turizmi Radarı`,
+      title: `${title} — Sağlık Turizmi Radarı`,
       description: author.bio,
       url: canonicalUrl,
       siteName: 'Sağlık Turizmi Radarı',
@@ -46,7 +52,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     },
     twitter: {
       card: 'summary',
-      title: `${author.name} — Sağlık Turizmi Radarı`,
+      title: `${title} — Sağlık Turizmi Radarı`,
       description: author.bio,
     },
   };
@@ -61,6 +67,7 @@ export default async function AuthorProfilePage({ params }: PageProps) {
   }
 
   const articles = getArticlesByAuthor(author.id);
+  const profile = authorProfiles[slug];
 
   const getInitials = (name: string) => {
     const clean = name.replace(/^(Dr\.|Av\.|Prof\.|Doç\.)\s*/i, '').trim().split(/\s+/);
@@ -114,7 +121,7 @@ export default async function AuthorProfilePage({ params }: PageProps) {
               <div className="flex flex-wrap items-baseline justify-between gap-3 mb-2">
                 <div>
                   <h1 className="text-2xl sm:text-3xl font-black text-[#102A43] tracking-tight">
-                    {author.name}
+                    {profile?.title ?? author.name}
                   </h1>
                   <p className="text-sm font-bold text-[#00A6A6]">
                     {author.title} — <span className="text-[#102A43]">{author.organization}</span>
@@ -163,6 +170,8 @@ export default async function AuthorProfilePage({ params }: PageProps) {
             </div>
           </div>
         </div>
+
+        {profile && <profile.Biography />}
 
         {/* Author's Articles */}
         <div className="space-y-6">

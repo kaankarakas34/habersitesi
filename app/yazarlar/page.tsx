@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 };
 
 export default function AuthorsIndexPage() {
-  const authors = getAllAuthors();
+  const authors = getAllAuthors().filter((author) => !author.unlisted);
 
   const getInitials = (name: string) => {
     const clean = name.replace(/^(Dr\.|Av\.|Prof\.|Doç\.)\s*/i, '').trim().split(/\s+/);
